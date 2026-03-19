@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control Is Live | Skyrocket Studios</title>
+    <meta name="description" content="Mission Control is Skyrocket Studios' internal execution authority — tracking missions, enforcing accountability, and driving organizational growth across every department.">
+    <meta name="keywords" content="Skyrocket Studios, Mission Control, PMO, internal missions, project management, operational excellence, Voyagers, ClickUp missions">
+    <meta name="author" content="Jana Ng, Project Management Office — Skyrocket Studios">
+    <meta name="robots" content="noindex, nofollow"> <meta property="og:title" content="Mission Control Is Live | Skyrocket Studios">
+    <meta property="og:description" content="The PMO's execution authority system is now active. Every mission is tracked. Every Voyager is accountable.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_PH">
+    <meta property="og:site_name" content="Skyrocket Studios">
+
+    <link rel="canonical" href="https://skyrocket.ph/mission-control">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple-deep:    #2D0A5E;
+            --purple-mid:     #4A1080;
+            --purple-bright:  #6B1FA8;
+            --purple-ui:      #7B2FBE;
+            --gold-primary:   #F5A623;
+            --gold-light:     #FFD166;
+            --gold-dark:      #C47D0E;
+            --white:          #FFFFFF;
+            --text-secondary: #C9B8E8;
+            --bg-base:        #1E0A3C;
+            --bg-mid:         #160830;
+            --bg-deep:        #120626;
+            --bg-void:        #0D0418;
+        }
+
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+            word-spacing: normal; white-space: normal; letter-spacing: normal;
+        }
+
+        /* ── SCROLL SNAPPING & BASE ─────────────────────────────── */
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            width: 100%; font-family: 'DM Sans', sans-serif;
+            color: var(--white); background-color: var(--bg-base);
+            overflow-x: hidden; 
+        }
+        body.locked { overflow: hidden; height: 100vh; scroll-snap-type: none; }
+
+        /* ── TYPOGRAPHY ─────────────────────────────────────────── */
+        h1, h2, h3, h4, .section-title, .sub-title {
+            font-family: 'Orbitron', sans-serif; text-transform: uppercase;
+            letter-spacing: 2px; word-break: normal; overflow-wrap: normal;
+            hyphens: none;
+        }
+        h1, .section-title {
+            font: 900 clamp(2rem, 4.5vw, 3.8rem)/1.1 'Orbitron', sans-serif;
+            color: #FFFFFF; text-shadow: 0 0 20px rgba(123,47,190,0.8);
+            margin-bottom: 1rem; text-transform: uppercase;
+        }
+        h2, .sub-title {
+            font: 700 clamp(1.4rem, 3vw, 2.6rem)/1.15 'Orbitron', sans-serif;
+            color: var(--gold-primary); margin-bottom: 0.8rem;
+        }
+        h3 {
+            font: 700 clamp(1rem, 2vw, 1.4rem)/1.3 'Rajdhani', sans-serif;
+            color: #FFFFFF; margin-bottom: 0.6rem;
+        }
+        p {
+            font: 400 clamp(0.95rem, 1.3vw, 1.1rem)/1.65 'DM Sans', sans-serif;
+            color: var(--text-secondary); margin-bottom: 1rem;
+        }
+        p:last-child { margin-bottom: 0; }
+        li {
+            font: 400 clamp(0.95rem, 1.3vw, 1.05rem)/1.6 'DM Sans', sans-serif;
+            color: #E8E0F0; word-spacing: 0.04em;
+        }
+        strong { color: #FFFFFF; font-weight: 600; }
+        .accent-text { color: var(--gold-primary); }
+
+        /* ── BACKGROUND & GALAXY ────────────────────────────────── */
+        #dynamic-bg {
+            position: fixed; inset: 0; z-index: -10;
+            background: radial-gradient(ellipse at 25% 15%, #2D0A5E 0%, #1E0A3C 45%, #130626 100%);
+            transition: background 0.5s ease;
+        }
+        #galaxy-canvas {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: 2; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .shake-active #galaxy-canvas, .rumble-active #galaxy-canvas {
+            opacity: 0;
+        }
+
+        /* ── FLOATING ROCKETPOINTS LOGO ─────────────────────────── */
+        #rp-floating-bg {
+            position: fixed;
+            left: -5vw;
+            top: 30vh;
+            font-size: 25vw;
+            opacity: 0.07;
+            z-index: 3;
+            pointer-events: none;
+            animation: rocketPointsDrift 12s infinite ease-in-out;
+            transition: bottom 2s ease, left 2s ease, top 2s ease;
+            filter: drop-shadow(0 0 20px rgba(245,166,35,0.5));
+            color: var(--gold-primary);
+            line-height: 1;
+        }
+        @keyframes rocketPointsDrift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        /* ── MUSIC BTN ──────────────────────────────────────────── */
+        #music-btn {
+            position: fixed; bottom: 2rem; left: 2rem; z-index: 999;
+            background: rgba(45,10,94,0.8); border: 1px solid rgba(245,166,35,0.4);
+            color: var(--gold-primary); font-family: 'DM Sans', sans-serif;
+            font-weight: 600; font-size: 0.82rem; padding: 0.55rem 1.1rem;
+            border-radius: 50px; cursor: pointer; backdrop-filter: blur(8px);
+            box-shadow: 0 0 15px rgba(107,31,168,0.4);
+            opacity: 0; pointer-events: none; transition: all 0.3s ease;
+        }
+        #music-btn.visible { opacity: 1; pointer-events: auto; }
+        #music-btn:hover { background: var(--purple-ui); color: var(--white); border-color: var(--gold-primary); transform: scale(1.05); }
+
+        /* ── COUNTDOWN ──────────────────────────────────────────── */
+        #countdown-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-base); z-index: 200;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; transition: opacity 1s ease;
+        }
+        #countdown-text {
+            font-family: 'Orbitron', sans-serif; font-size: 10rem; font-weight: 900;
+            color: var(--gold-primary); text-shadow: 0 0 40px var(--gold-dark); position: relative;
+        }
+        .ring-ripple {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+            width: 100%; height: 100%; border: 4px solid var(--gold-primary);
+            border-radius: 50%; animation: ripple 1s ease-out forwards; pointer-events: none;
+        }
+        @keyframes ripple { 0%{width:100%;height:100%;opacity:1} 100%{width:300%;height:300%;opacity:0} }
+        @keyframes shake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-5px,5px)} 40%{transform:translate(5px,-5px)} 60%{transform:translate(-5px,-5px)} 80%{transform:translate(5px,5px)} }
+        
+        /* 3 SECOND RUMBLE ANIMATION */
+        @keyframes rumble {
+            0%, 100% { transform: translate(0, 0); }
+            10%, 30%, 50%, 70%, 90% { transform: translate(-6px, 4px); }
+            20%, 40%, 60%, 80% { transform: translate(6px, -4px); }
+        }
+        .rumble-active #scroll-content,
+        .rumble-active #dynamic-bg,
+        .rumble-active #galaxy-canvas,
+        .rumble-active #rocket-shake-wrapper {
+            animation: rumble 0.2s linear 15; /* 15 * 0.2s = 3s */
+        }
+
+        .shake-active { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        .spark {
+            position: fixed; bottom: 20%; left: 50%; width: 6px; height: 6px;
+            background: var(--gold-light); border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold-primary); z-index: 250; pointer-events: none;
+        }
+
+        /* ── MAIN LAYOUT ────────────────────────────────────────── */
+        main { position: relative; z-index: 10; opacity: 0; transition: opacity 1s ease 1.5s; }
+
+        section {
+            min-height: 100vh; width: 100%; padding: 8rem 2rem;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; position: relative; z-index: 10;
+            scroll-snap-align: start; scroll-snap-stop: always;
+        }
+
+        .section-inner {
+            width: 100%; max-width: 900px; margin: 0 auto; text-align: center;
+        }
+
+        .section-divider {
+            display: flex; align-items: center; justify-content: center;
+            gap: 1.2rem; padding: 0.5rem 2rem; opacity: 0.25;
+            position: absolute; bottom: 0; left: 0; width: 100%; z-index: 5;
+            scroll-snap-align: none;
+        }
+        .div-line { flex: 1; max-width: 180px; height: 1px; background: rgba(245,166,35,0.5); }
+        .div-gem { color: #F5A623; font-size: 0.55rem; }
+
+        /* ── SECTION LABELS ─────────────────────────────────────── */
+        .section-label {
+            display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 0.65rem;
+            font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+            padding: 0.25rem 0.9rem; border-radius: 50px; margin-bottom: 1.2rem;
+            position: relative;
+        }
+        .section-label::before {
+            content: ''; position: absolute; inset: -4px; border-radius: 50px;
+            border: 1px solid currentColor; opacity: 0;
+            animation: labelPulse 3s ease-out infinite;
+        }
+        @keyframes labelPulse {
+            0%   { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .label-chaos   { background: rgba(255,80,80,0.1);   border: 1px solid rgba(255,80,80,0.3);   color: #FF8A8A; }
+        .label-solve   { background: rgba(245,166,35,0.1);  border: 1px solid rgba(245,166,35,0.3);  color: #F5A623; }
+        .label-inspire { background: rgba(123,47,190,0.15); border: 1px solid rgba(123,47,190,0.4);  color: #B87FFF; }
+        .label-system  { background: rgba(90,255,126,0.08); border: 1px solid rgba(90,255,126,0.25); color: #5AFF7E; }
+        .label-rocket  { background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.5);  color: #FFD166; }
+
+        /* ── GRIDS ──────────────────────────────────────────────── */
+        .grid-2    { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; width: 100%; }
+        .grid-60-40{ display: grid; grid-template-columns: 6fr 4fr; gap: 4rem; align-items: center; width: 100%; text-align: left; }
+        .grid-40-60{ display: grid; grid-template-columns: 4fr 6fr; gap: 4rem; align-items: center; width: 100%; text-align: left; }
+        .grid-4    { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; width: 100%; }
+        .grid-2x2  { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; width: 100%; }
+        .grid-3    { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; width: 100%; }
+
+        /* ── LISTS ──────────────────────────────────────────────── */
+        ul { display: inline-block; text-align: left; margin: 1rem auto; padding: 0; list-style: none; }
+        li { padding: 0.3rem 0 0.3rem 1.8rem; position: relative; }
+        li::before { content: '◆'; position: absolute; left: 0; color: #F5A623; font-size: 0.55rem; top: 0.65rem; }
+
+        /* ── GLASS CARDS ────────────────────────────────────────── */
+        .glass-card {
+            background: rgba(45,10,94,0.35); border: 1px solid rgba(107,31,168,0.4);
+            border-radius: 20px; padding: 2rem 2.5rem;
+            backdrop-filter: blur(16px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 20px 60px rgba(0,0,0,0.5);
+            transition: all 0.35s ease; margin-bottom: 1.5rem;
+            text-align: left; width: 100%;
+        }
+        .glass-card:hover {
+            border-color: rgba(245,166,35,0.35);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(245,166,35,0.12);
+            transform: translateY(-4px);
+        }
+        .glass-card.visible {
+            animation: cardFloat 6s ease-in-out infinite;
+            animation-delay: calc(var(--card-index, 0) * 0.5s);
+        }
+        @keyframes cardFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .card-red   { border-color: rgba(255,90,90,0.3);  background: rgba(255,90,90,0.05); }
+        .card-green { border-color: rgba(90,255,126,0.3); background: rgba(90,255,126,0.05); }
+        .card-gold  { border-color: rgba(245,166,35,0.4); background: rgba(245,166,35,0.06); }
+
+        /* ── NON-NEGOTIABLES ────────────────────────────────────── */
+        .non-neg-card {
+            border: none; border-left: 4px solid var(--gold-primary);
+            border-radius: 0 20px 20px 0; padding: 1.6rem 2rem 1.6rem 2.5rem;
+        }
+        .non-neg-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1rem; color: #FFF;
+            margin-bottom: 0.5rem; letter-spacing: 2px;
+        }
+        .non-neg-title::before { content: '◆ '; color: var(--gold-primary); font-size: 0.9rem; }
+
+        /* ── STEP CARDS ─────────────────────────────────────────── */
+        .step-card {
+            min-height: 200px; padding: 1.8rem 1.5rem;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; text-align: center; overflow: visible; word-break: normal;
+        }
+        .step-num {
+            font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900;
+            color: var(--gold-primary); line-height: 1; margin-bottom: 0.8rem;
+            text-shadow: 0 0 20px rgba(245,166,35,0.5);
+        }
+        .step-card h3 { font-size: clamp(0.85rem,1.4vw,1.05rem); line-height: 1.4; white-space: normal; overflow: visible; padding: 0 0.5rem; text-align: center; margin-bottom: 0; }
+
+        /* ── PULL QUOTE ─────────────────────────────────────────── */
+        .pull-quote {
+            padding: 2.5rem 2rem 4.5rem 2rem; margin: 3rem auto; max-width: 800px;
+            overflow: visible; display: block; width: 100%;
+            border-left: 4px solid var(--gold-primary); text-align: left;
+            font-family: 'Orbitron', sans-serif; font-size: clamp(1.6rem,3.5vw,3rem);
+            font-weight: 700; color: var(--gold-primary); line-height: 1.4;
+        }
+        section:has(.pull-quote) { padding-bottom: 7rem; overflow: visible; }
+
+        /* ── ROCKETPOINTS SECTION ───────────────────────────────── */
+        .rp-hero { position: relative; text-align: center; margin-bottom: 2.5rem; }
+        .rp-bolt {
+            font-size: clamp(5rem,10vw,9rem); line-height: 1;
+            display: block; margin-bottom: 0.5rem;
+            filter: drop-shadow(0 0 40px rgba(245,166,35,0.8));
+            animation: boltPulse 3s ease-in-out infinite;
+        }
+        @keyframes boltPulse {
+            0%,100% { filter: drop-shadow(0 0 30px rgba(245,166,35,0.6)); transform: scale(1); }
+            50%      { filter: drop-shadow(0 0 60px rgba(245,166,35,1));    transform: scale(1.05); }
+        }
+        .rp-tagline {
+            font-family: 'Orbitron', sans-serif; font-size: clamp(0.7rem,1.2vw,0.85rem);
+            letter-spacing: 4px; color: var(--gold-primary); text-transform: uppercase; margin-bottom: 0;
+        }
+        .rp-stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin: 2rem 0; width: 100%; }
+        .rp-stat {
+            background: rgba(45,10,94,0.5); border: 1px solid rgba(245,166,35,0.3);
+            border-radius: 16px; padding: 1.6rem 1.2rem; text-align: center; transition: all 0.3s ease;
+        }
+        .rp-stat:hover {
+            border-color: rgba(245,166,35,0.7); transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(245,166,35,0.15);
+        }
+        .rp-stat-num {
+            font-family: 'Orbitron', sans-serif; font-size: clamp(2rem,4vw,3rem);
+            font-weight: 900; color: var(--gold-primary); line-height: 1;
+            text-shadow: 0 0 20px rgba(245,166,35,0.5); margin-bottom: 0.4rem;
+        }
+        .rp-stat-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; color: var(--text-secondary); text-transform: uppercase; }
+        .rp-scale {
+            width: 100%; background: rgba(45,10,94,0.4);
+            border: 1px solid rgba(107,31,168,0.4); border-radius: 16px;
+            padding: 1.8rem 2rem; margin: 1.5rem 0;
+        }
+        .rp-scale-title {
+            font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; font-weight: 700;
+            letter-spacing: 3px; text-transform: uppercase; color: var(--text-secondary);
+            margin-bottom: 1.2rem; text-align: center;
+        }
+        .rp-bar-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
+        .rp-bar-row:last-child { margin-bottom: 0; }
+        .rp-bar-label { width: 80px; font-size: 0.78rem; font-weight: 600; color: #E8E0F0; text-align: right; flex-shrink: 0; }
+        .rp-bar-track { flex: 1; height: 10px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
+        .rp-bar-fill {
+            height: 100%; border-radius: 10px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-light));
+            box-shadow: 0 0 10px rgba(245,166,35,0.4); animation: fillBar 1.5s ease-out both;
+        }
+        @keyframes fillBar { from { width: 0 !important; } }
+        .rp-bar-pts { width: 60px; font-family: 'Orbitron', sans-serif; font-size: 0.7rem; font-weight: 700; color: var(--gold-primary); text-align: left; flex-shrink: 0; }
+        .rp-pill-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.5rem; }
+        .rp-pill { padding: 0.35rem 1rem; border-radius: 50px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px; }
+        .rp-pill-gold   { background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.4); color: var(--gold-light); }
+        .rp-pill-purple { background: rgba(123,47,190,0.2);  border: 1px solid rgba(123,47,190,0.4); color: #C4A0FF; }
+        .rp-pill-green  { background: rgba(90,255,126,0.1);  border: 1px solid rgba(90,255,126,0.3); color: #90FFB0; }
+        .rp-joby-note {
+            margin-top: 2rem; padding: 1.2rem 2rem;
+            background: rgba(245,166,35,0.07); border: 1px dashed rgba(245,166,35,0.35);
+            border-radius: 12px; font-size: 0.9rem; color: var(--text-secondary);
+            font-style: italic; text-align: center;
+        }
+        .rp-joby-note strong { color: var(--gold-primary); font-style: normal; }
+
+        /* ── BUTTONS ────────────────────────────────────────────── */
+        .btn {
+            display: inline-block; background: linear-gradient(135deg,var(--gold-primary),var(--gold-dark));
+            color: var(--bg-void); font-family: 'Orbitron', sans-serif; font-weight: 700;
+            font-size: 1.1rem; padding: 1.1rem 2.5rem; border-radius: 50px; text-decoration: none;
+            text-transform: uppercase; transition: all 0.3s ease; border: none; cursor: pointer;
+            margin-top: 2rem; position: relative; z-index: 10;
+        }
+        .btn:hover { background: var(--gold-light); color: #000; transform: scale(1.05); }
+        .btn-radar { position: relative; }
+        .btn-radar::after {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+            width: 100%; height: 100%; border-radius: 50px; border: 2px solid var(--gold-primary);
+            animation: radarPing 2s infinite ease-out; pointer-events: none;
+        }
+        @keyframes radarPing { 0%{width:100%;height:100%;opacity:1} 100%{width:160%;height:200%;opacity:0} }
+
+        .anchor-btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background: transparent; border: 1px solid rgba(245,166,35,0.35);
+            color: #F5A623; font-family: 'Orbitron', sans-serif; font-size: 0.72rem;
+            font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            padding: 0.65rem 1.8rem; border-radius: 50px; cursor: pointer;
+            margin-top: 3rem; transition: all 0.3s ease; text-decoration: none;
+            position: relative; overflow: hidden;
+        }
+        .anchor-btn::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(245,166,35,0.1), transparent);
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .anchor-btn:hover {
+            border-color: #F5A623; background: rgba(245,166,35,0.07);
+            transform: translateY(-2px); box-shadow: 0 0 18px rgba(245,166,35,0.2);
+        }
+        .anchor-btn:hover::after { opacity: 1; }
+
+        /* ── SCROLL ANIMATIONS ──────────────────────────────────── */
+        .fade-up   { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .visible .fade-up { opacity: 1; transform: translateY(0); }
+        .slide-left  { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .slide-right { opacity: 0; transform: translateX(40px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+        .visible .slide-left, .visible .slide-right { opacity: 1; transform: translateX(0); }
+        .visible .stagger-1 { transition-delay: 0.1s; }
+        .visible .stagger-2 { transition-delay: 0.2s; }
+        .visible .stagger-3 { transition-delay: 0.3s; }
+        .visible .stagger-4 { transition-delay: 0.4s; }
+        .visible .stagger-5 { transition-delay: 0.5s; }
+        .visible .stagger-6 { transition-delay: 0.6s; }
+
+        /* ── ROCKET RAIL & SMOKE KEYFRAMES ──────────────────────── */
+        #rocket-right-rail {
+            position: fixed; right: 3vw; bottom: 10%; z-index: 150;
+            pointer-events: none;
+        }
+        #rocket-shake-wrapper {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .rail-rocket-svg { width: 60px; height: auto; z-index: 2; filter: drop-shadow(0 0 12px rgba(245,166,35,0.5)); }
+        .rail-trail {
+            position: absolute; top: 90%; left: 50%; transform: translateX(-50%);
+            width: 8px; height: 200px; z-index: 1;
+            background: linear-gradient(to top, transparent, rgba(245,166,35,0.3), rgba(255,100,0,0.15), transparent);
+            filter: blur(4px); opacity: 0; transition: opacity 0.5s ease, height 0.5s ease;
+        }
+        @keyframes smokePuff { 0% { transform: translate(0, 0) scale(0.3); opacity: 0.8; } 100% { transform: translate(calc(var(--randX) * 1px), -60px) scale(2.5); opacity: 0; } }
+        @keyframes shockRing { 0% { width: 0; height: 0; opacity: 1; } 100% { width: 120px; height: 120px; opacity: 0; } }
+        @keyframes landedSway { 0%, 100% { transform: translateX(-50%) rotate(-1.5deg) scale(4.8); } 50% { transform: translateX(-50%) rotate(1.5deg) scale(4.8); } }
+
+        /* ── HERO ───────────────────────────────────────────────── */
+        .hero-text-block { max-width: 650px; margin: 0 auto; text-align: center; }
+        .hero-text-block p { font-size: 1.3rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 0; }
+        .hero-text-block p.hero-bold { color: var(--white); font-weight: 500; margin-top: 1.5rem; }
+        .hero-text-block p.hero-gold { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: var(--gold-primary); letter-spacing: 3px; margin-top: 1.5rem; text-transform: uppercase; }
+
+        /* ── MOON LANDING ───────────────────────────────────────── */
+        #sec-20 { position: relative; overflow: hidden; min-height: 100vh; justify-content: flex-start; padding-top: 15vh; padding-bottom: 0; }
+        .moonrise-glow { position: absolute; bottom: 0; left: 0; width: 100vw; height: 60vh; background: radial-gradient(ellipse at bottom,rgba(200,200,180,0.06) 0%,transparent 60%); z-index: 1; pointer-events: none; }
+        .moon-scene {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100px);
+            width: 120vw; height: 45vh; z-index: 5;
+            background: radial-gradient(ellipse at 50% 20%,#B0B0B0 0%,#555 60%,#111 100%);
+            border-top-left-radius: 50% 100%; border-top-right-radius: 50% 100%;
+            box-shadow: inset 0 30px 100px rgba(0,0,0,0.8), 0 -10px 50px rgba(255,255,255,0.05);
+            opacity: 0; transition: transform 2s ease-out, opacity 2s ease-out;
+        }
+        #sec-20.visible .moon-scene { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .crater { position: absolute; background: rgba(0,0,0,0.15); border-radius: 50%; box-shadow: inset 4px 10px 20px rgba(0,0,0,0.5),2px 2px 5px rgba(255,255,255,0.2); }
+        .moon-assets { position: absolute; top: -140px; right: 10vw; left: auto; transform: none; width: 300px; height: 250px; z-index: 6; }
+        .astro-float { animation: floatAstro 5s ease-in-out infinite alternate; }
+        @keyframes floatAstro { from{transform:translateY(0)} to{transform:translateY(-12px)} }
+        .sec21-text { position: relative; z-index: 20; text-align: center; }
+
+        /* ── BLANK RUMBLE SECTION ───────────────────────────────── */
+        #sec-shake { min-height: 100vh; background: transparent; }
+
+        /* ── ILLUSTRATIONS ──────────────────────────────────────── */
+        .illustration-svg { width: 100%; max-width: 320px; filter: drop-shadow(0 0 25px rgba(123,47,190,0.4)); display: block; margin: 0 auto; }
+
+        /* ── ORBIT ANIMATION ─────────────────────────────────────── */
+        #sec-19 {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-container {
+            position: relative;
+            width: min(800px, 95vw);
+            height: min(800px, 95vw);
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .orbit-container:hover .orbit-rotator,
+        .orbit-container:hover .disc-content {
+            animation-play-state: paused;
+        }
+
+        .orbit-center-node {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px; height: 160px;
+            background: radial-gradient(circle at 40% 35%, #FFE680, #F5A623 50%, #C47D0E 90%);
+            border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; z-index: 10;
+            box-shadow: 0 0 40px rgba(245,166,35,0.8), 0 0 100px rgba(245,166,35,0.4);
+            animation: pulseCenter 4s infinite alternate;
+        }
+
+        @keyframes pulseCenter {
+            0% { box-shadow: 0 0 30px rgba(245,166,35,0.6), 0 0 80px rgba(245,166,35,0.3); }
+            100% { box-shadow: 0 0 50px rgba(245,166,35,1), 0 0 140px rgba(245,166,35,0.6); }
+        }
+
+        .orbit-center-node h3 {
+            color: #120626; font-size: 0.9rem; font-weight: 900; margin-bottom: 0.2rem; letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        .orbit-center-node p {
+            color: #2D0A5E; font-size: 0.7rem; font-weight: 600; margin: 0;
+        }
+
+        .orbit-ring-track {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(600px, 80vw); height: min(600px, 80vw);
+            border: 1px dashed rgba(245,166,35,0.3);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .orbit-rotator {
+            position: absolute;
+            inset: 0;
+            animation: orbitSpin 40s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes orbitSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .orbit-disc {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 250px; height: 250px;
+            margin: -125px 0 0 -125px;
+            transform: rotate(var(--angle)) translateX(min(300px, 40vw));
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .disc-content {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #4A1080 0%, #2D0A5E 80%);
+            border: 1px solid rgba(184,127,255,0.15);
+            box-shadow: 0 0 30px rgba(0,0,0,0.6), inset 0 0 20px rgba(184,127,255,0.15);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center;
+            padding: 2.2rem;
+            animation: discCounterSpin 40s linear infinite;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .disc-content.glass-card {
+            /* Override glass-card properties */
+            backdrop-filter: none;
+            margin-bottom: 0;
+        }
+
+        .disc-content:hover {
+            transform: scale(1.08);
+            border-color: rgba(245,166,35,0.5);
+            box-shadow: 0 0 40px rgba(245,166,35,0.2), inset 0 0 20px rgba(245,166,35,0.1);
+            z-index: 20;
+        }
+
+        @keyframes discCounterSpin {
+            from { transform: rotate(calc(-1 * var(--angle))) rotate(0deg); }
+            to { transform: rotate(calc(-1 * var(--angle))) rotate(-360deg); }
+        }
+
+        #sec-19 .non-neg-title {
+            font-size: 0.85rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        #sec-19 .non-neg-title::before { content: '✦ '; color: var(--gold-light); }
+
+        #sec-19 .disc-content p {
+            font-size: 0.75rem;
+            line-height: 1.6;
+            color: #E8E0F0;
+            margin: 0;
+        }
+
+        /* ── RESPONSIVE ─────────────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .grid-60-40, .grid-40-60 { grid-template-columns: 1fr; text-align: center; }
+            .grid-60-40 .svg-container { order: -1; margin-bottom: 1.5rem; }
+            .grid-4, .rp-stat-row { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            section { padding: 6rem 1.5rem; }
+            .grid-2, .grid-2x2, .grid-3 { grid-template-columns: 1fr; }
+            #rocket-right-rail { display: none !important; }
+            #music-btn { bottom: 1.5rem; left: 1.5rem; font-size: 0.78rem; padding: 0.5rem 1rem; }
+            .moon-scene { height: 35vh; width: 150vw; }
+            #sec-20 { padding-bottom: 0; }
+            .rp-stat-row { grid-template-columns: 1fr; }
+            .rp-bar-label { width: 60px; }
+            .moon-assets { right: 5vw; width: 220px; height: 180px; top: -100px; }
+            
+            .orbit-disc {
+                width: 180px; height: 180px;
+                margin: -90px 0 0 -90px;
+            }
+            .disc-content { padding: 1.5rem; }
+            #sec-19 .non-neg-title { font-size: 0.7rem; margin-bottom: 0.5rem; }
+            #sec-19 .disc-content p { font-size: 0.65rem; }
+        }
+        @media (max-width: 480px) {
+            section { padding: 4rem 1.2rem; }
+            .grid-4 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="locked">
+
+    <div id="rp-floating-bg">⚡</div>
+
+    <div id="yt-frame-wrapper" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:0.01;bottom:0;left:0;z-index:-1;">
+        <iframe id="yt-iframe"
+            src="https://www.youtube.com/embed/UDVtMYqUAyw?enablejsapi=1&autoplay=0&loop=1&playlist=UDVtMYqUAyw&controls=0&mute=0"
+            allow="autoplay" frameborder="0"></iframe>
+    </div>
+    <button id="music-btn">♪ MUSIC: OFF</button>
+
+    <div id="dynamic-bg"></div>
+    <canvas id="galaxy-canvas"></canvas>
+
+    <div id="countdown-overlay">
+        <div class="logo" style="position:absolute;top:2rem;">SKYROCKET STUDIOS</div>
+        <div id="countdown-text">3</div>
+    </div>
+
+    <header id="main-header">
+        <div class="logo">SKYROCKET STUDIOS</div>
+    </header>
+
+    <div id="rocket-right-rail">
+        <div id="rocket-shake-wrapper">
+            <svg class="rail-rocket-svg" viewBox="0 0 100 160" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 C65 25 75 55 75 110 L25 110 C25 55 35 25 50 5 Z" fill="#E8ECEF"/>
+                <path d="M50 5 C60 20 65 35 65 45 L35 45 C35 35 40 20 50 5 Z" fill="#7B2FBE"/>
+                <line x1="30" y1="70" x2="70" y2="70" stroke="#CCC" stroke-width="1"/>
+                <line x1="27" y1="90" x2="73" y2="90" stroke="#CCC" stroke-width="1"/>
+                <line x1="50" y1="45" x2="50" y2="110" stroke="#CCC" stroke-width="1" opacity="0.5"/>
+                <circle cx="50" cy="58" r="10" fill="#0D0418" stroke="#F5A623" stroke-width="2"/>
+                <circle cx="50" cy="58" r="6" fill="#F5A623" opacity="0.8"/>
+                <path d="M25 80 L0 125 L25 115 Z" fill="#C47D0E"/>
+                <path d="M25 80 L10 120 L25 110 Z" fill="#F5A623"/>
+                <path d="M75 80 L100 125 L75 115 Z" fill="#C47D0E"/>
+                <path d="M75 80 L90 120 L75 110 Z" fill="#F5A623"/>
+                <rect x="35" y="110" width="30" height="15" rx="3" fill="#333"/>
+                <rect x="40" y="125" width="20" height="8" rx="2" fill="#111"/>
+            </svg>
+            <div class="rail-trail" id="main-flame"></div>
+        </div>
+    </div>
+
+    <main id="scroll-content">
+
+        <section id="sec-20">
+            <div class="moonrise-glow"></div>
+            <div class="section-inner sec21-text fade-up stagger-1">
+                <span class="section-label label-inspire">INSPIRE</span>
+                <h2 class="section-title" style="margin-bottom:1.5rem;text-shadow:0 0 30px rgba(0,0,0,0.8);color:#FFF;">MISSION CONTROL IS HERE TO MAKE SURE THINGS MOVE.</h2>
+                <p style="font-size:1.4rem;text-shadow:0 0 10px rgba(0,0,0,0.8);margin-bottom:2.5rem;">
+                    Not to pressure.<br>Not to micromanage.<br>
+                    <strong class="accent-text" style="font-size:1.7rem;">Just to make sure good work actually gets finished.</strong>
+                </p>
+                <div>
+                    <a href="https://forms.clickup.com/25572397/f/rcd1d-347078/5UP71959CQ1M0L704L" target="_blank" rel="noopener noreferrer" class="btn btn-radar">START YOUR MISSION &rarr;</a>
+                </div>
+            </div>
+
+            <div class="moon-scene">
+                <div class="crater" style="width:12vw;height:12vw;top:15%;left:30%;"></div>
+                <div class="crater" style="width:6vw;height:6vw;top:25%;left:60%;"></div>
+                <div class="crater" style="width:18vw;height:18vw;top:10%;left:70%;"></div>
+                <div class="crater" style="width:10vw;height:10vw;top:35%;left:45%;"></div>
+                <div class="crater" style="width:14vw;height:14vw;top:5%;left:10%;"></div>
+                <div class="moon-assets">
+                    <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="220" y1="50" x2="220" y2="220" stroke="#FFF" stroke-width="5"/>
+                        <polygon points="220,50 130,70 220,90" fill="#F5A623"/>
+                        <g class="astro-float">
+                            <rect x="80" y="120" width="50" height="60" rx="15" fill="#E8ECEF"/>
+                            <circle cx="105" cy="95" r="30" fill="#E8ECEF"/>
+                            <path d="M 85 95 C 85 75 125 75 125 95 C 125 115 85 115 85 95 Z" fill="#F5A623"/>
+                            <rect x="85" y="170" width="15" height="40" rx="5" fill="#E8ECEF"/>
+                            <rect x="110" y="170" width="15" height="40" rx="5" fill="#E8ECEF"/>
+                            <path d="M 125 130 C 150 130 180 100 220 120" fill="none" stroke="#E8ECEF" stroke-width="12" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-shake">
+            </section>
+
+        <!-- ═══ SEC 19: NON-NEGOTIABLES (ORBIT LAYOUT) ════════════ -->
+        <section id="sec-19">
+            <div class="section-inner">
+                <span class="section-label label-inspire fade-up stagger-1">INSPIRE</span>
+                <div class="orbit-container fade-up stagger-3">
+                    <div class="orbit-center-node">
+                        <h3>THE BASELINE</h3>
+                        <p>Greatness is not a goal.</p>
+                    </div>
+                    <div class="orbit-ring-track"></div>
+                    <div class="orbit-rotator">
+                        <div class="orbit-disc" style="--angle: 0deg;">
+                            <div class="disc-content glass-card">
+                                <div class="non-neg-title">CREATE CHAOS</div>
+                                <p>We don't avoid complexity. We enter it. We use it.<br>Because that is where the opportunity lives.</p>
+                            </div>
+                        </div>
+                        <div class="orbit-disc" style="--angle: 120deg;">
+                            <div class="disc-content glass-card">
+                                <div class="non-neg-title">SOLVE PROBLEMS</div>
+                                <p>We don't freeze. We don't panic.<br>Pressure reveals discipline. Discipline reveals greatness.</p>
+                            </div>
+                        </div>
+                        <div class="orbit-disc" style="--angle: 240deg;">
+                            <div class="disc-content glass-card">
+                                <div class="non-neg-title">INSPIRE PEOPLE</div>
+                                <p>We don't settle for functional. We build for impact.<br>Good work moves businesses forward. Great work moves people.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-18">
+            <div class="section-inner">
+                <span class="section-label label-system fade-up stagger-1">SYSTEM</span>
+                <h2 class="section-title fade-up stagger-2">HOW TO START</h2>
+                <p class="fade-up stagger-3" style="margin-bottom:2rem;font-size:1.05rem;text-align:center;">Every mission goes through four stages. Here's what happens from the moment you have an idea to the moment you're in execution.</p>
+
+                <div style="width:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:0;" class="fade-up stagger-3">
+
+                    <div class="glass-card" style="display:flex;gap:1.5rem;align-items:flex-start;text-align:left;border-radius:16px 16px 0 0;margin-bottom:0;border-bottom:none;">
+                        <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--gold-primary);line-height:1;flex-shrink:0;min-width:2.5rem;text-shadow:0 0 15px rgba(245,166,35,0.4);">01</div>
+                        <div>
+                            <h3 style="font-size:0.9rem;letter-spacing:2px;margin-bottom:0.5rem;">SUBMIT THE INTAKE FORM</h3>
+                            <p style="font-size:0.92rem;line-height:1.7;margin-bottom:0.5rem;">Fill out the Mission Intake Form in ClickUp. Define your challenge, your plan, your steps, milestones, and success metric. This is your operational contract — treat it with precision.</p>
+                            <a href="https://app.clickup.com/25572397/v/fm/rcd1d-347078" target="_blank" rel="noopener noreferrer" style="color:var(--gold-primary);font-weight:600;font-size:0.82rem;text-decoration:none;font-family:'Orbitron',sans-serif;letter-spacing:1px;">OPEN INTAKE FORM ›</a>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;align-items:flex-start;padding-left:3.5rem;">
+                        <div style="width:2px;height:18px;background:linear-gradient(to bottom,rgba(245,166,35,0.8),rgba(245,166,35,0.2));"></div>
+                        <span style="color:var(--gold-primary);font-size:0.85rem;line-height:1;animation:arrowBounce2 1.5s ease-in-out infinite;">▼</span>
+                        <div style="width:2px;height:18px;background:linear-gradient(to bottom,rgba(245,166,35,0.2),rgba(245,166,35,0.8));"></div>
+                    </div>
+
+                    <div class="glass-card" style="display:flex;gap:1.5rem;align-items:flex-start;text-align:left;border-radius:0;margin-bottom:0;border-top:none;border-bottom:none;">
+                        <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--gold-primary);line-height:1;flex-shrink:0;min-width:2.5rem;text-shadow:0 0 15px rgba(245,166,35,0.4);">02</div>
+                        <div>
+                            <h3 style="font-size:0.9rem;letter-spacing:2px;margin-bottom:0.5rem;">PMO REVIEW & QUALITY CHECK</h3>
+                            <p style="font-size:0.92rem;line-height:1.7;margin-bottom:0;">PMO cross-checks your submission for completeness and quality. We verify the problem is real, the steps are actionable, the success metric is measurable, and the mission doesn't duplicate existing work.</p>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;align-items:flex-start;padding-left:3.5rem;">
+                        <div style="width:2px;height:18px;background:linear-gradient(to bottom,rgba(245,166,35,0.8),rgba(245,166,35,0.2));"></div>
+                        <span style="color:var(--gold-primary);font-size:0.85rem;line-height:1;animation:arrowBounce2 1.5s ease-in-out infinite 0.3s;">▼</span>
+                        <div style="width:2px;height:18px;background:linear-gradient(to bottom,rgba(245,166,35,0.2),rgba(245,166,35,0.8));"></div>
+                    </div>
+
+                    <div class="glass-card" style="display:flex;gap:1.5rem;align-items:flex-start;text-align:left;border-radius:0;margin-bottom:0;border-top:none;border-bottom:none;">
+                        <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--gold-primary);line-height:1;flex-shrink:0;min-width:2.5rem;text-shadow:0 0 15px rgba(245,166,35,0.4);">03</div>
+                        <div>
+                            <h3 style="font-size:0.9rem;letter-spacing:2px;margin-bottom:0.5rem;">LEAD APPROVAL & ROCKETPOINTS</h3>
+                            <p style="font-size:0.92rem;line-height:1.7;margin-bottom:0;">PMO coordinates with your Mission Lead for formal approval. Proposed RocketPoints are reviewed, calibrated for effort and complexity, and finalized. Once approved, your mission goes live in ClickUp.</p>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;align-items:flex-start;padding-left:3.5rem;">
+                        <div style="width:2px;height:18px;background:linear-gradient(to bottom,rgba(245,166,35,0.8),rgba(245,166,35,0.2));"></div>
+                        <span style="color:var(--gold-primary);font-size:0.85rem;line-height:1;animation:arrowBounce2 1.5s ease-in-out infinite 0.6s;">▼</span>
+                        <div style="width:2px;height:18px;background:linear-gradient(to bottom,rgba(245,166,35,0.2),rgba(245,166,35,0.8));"></div>
+                    </div>
+
+                    <div class="glass-card" style="display:flex;gap:1.5rem;align-items:flex-start;text-align:left;border-radius:0 0 16px 16px;margin-bottom:0;border-top:none;">
+                        <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--gold-primary);line-height:1;flex-shrink:0;min-width:2.5rem;text-shadow:0 0 15px rgba(245,166,35,0.4);">04</div>
+                        <div>
+                            <h3 style="font-size:0.9rem;letter-spacing:2px;margin-bottom:0.5rem;">MISSION TAKES OFF 🚀</h3>
+                            <p style="font-size:0.92rem;line-height:1.7;margin-bottom:0;">Execution begins. PMO checks in frequently on your progress — not to pressure you, but to surface blockers early and keep your mission moving. Your work is visible, your effort is tracked, your impact is recognized.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#sec-19" class="anchor-btn">MAINTAIN ALTITUDE ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-17">
+            <div class="section-inner">
+                <span class="section-label label-solve fade-up stagger-1">SOLVE</span>
+                <h2 class="section-title fade-up stagger-2">WHAT THIS MEANS FOR YOU</h2>
+                <div class="glass-card fade-up stagger-3" style="max-width:650px;margin:0 auto;text-align:center;">
+                    <p>You're not expected to do everything. But you are encouraged to:</p>
+                    <ul style="margin:0.8rem auto 1.5rem auto;">
+                        <li>Own at least one mission</li>
+                        <li>Build something meaningful</li>
+                        <li>Follow through to completion</li>
+                    </ul>
+                    <p style="color:var(--gold-primary);font-weight:600;font-size:1.1rem;">Mission Control is here to support that.</p>
+                </div>
+                <a href="#sec-18" class="anchor-btn">REIGNITE ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-15">
+            <div class="section-inner">
+                <span class="section-label label-solve fade-up stagger-1">SOLVE</span>
+                <h2 class="section-title fade-up stagger-2">BEYOND COMPLETION</h2>
+                <div class="glass-card fade-up stagger-3" style="max-width:650px;margin:0 auto;text-align:center;">
+                    <p>Finishing a mission isn't just about marking it done.<br>We also look at:</p>
+                    <ul style="margin:0.8rem auto 1.5rem auto;">
+                        <li>Is it being used?</li>
+                        <li>Did it actually help?</li>
+                    </ul>
+                    <h3 style="color:var(--purple-ui);">Because good missions should last beyond completion.</h3>
+                </div>
+                <a href="#sec-17" class="anchor-btn">ACKNOWLEDGED ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-14">
+            <div class="section-inner">
+                <span class="section-label label-system fade-up stagger-1">SYSTEM</span>
+                <h2 class="section-title fade-up stagger-2">WHEN MISSIONS STALL</h2>
+                <div class="glass-card fade-up stagger-3" style="max-width:600px;margin:0 auto;text-align:center;">
+                    <p>If a mission slows down, Mission Control will:</p>
+                    <ul style="margin:0.8rem auto 1.5rem auto;">
+                        <li>Ask what's blocking you</li>
+                        <li>Help clarify next steps</li>
+                        <li>Help move things forward</li>
+                    </ul>
+                    <h3 style="color:var(--gold-primary);">The goal is progress, not perfection.</h3>
+                </div>
+                <a href="#sec-15" class="anchor-btn">FULL THROTTLE ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-13">
+            <div class="section-inner">
+                <span class="section-label label-solve fade-up stagger-1">SOLVE</span>
+                <div class="grid-40-60">
+                    <div class="svg-container slide-left stagger-2">
+                        <svg class="illustration-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 80 180 L 80 260 C 80 270 60 270 60 260 L 60 180" fill="#E8ECEF"/>
+                            <path d="M 120 180 L 120 260 C 120 270 140 270 140 260 L 140 180" fill="#E8ECEF"/>
+                            <rect x="55" y="260" width="30" height="15" rx="5" fill="#0D0418"/>
+                            <rect x="115" y="260" width="30" height="15" rx="5" fill="#0D0418"/>
+                            <rect x="65" y="100" width="70" height="90" rx="20" fill="#E8ECEF"/>
+                            <rect x="65" y="170" width="70" height="10" fill="#7B2FBE"/>
+                            <circle cx="100" cy="70" r="40" fill="#E8ECEF"/>
+                            <path d="M 70 70 C 70 45 130 45 130 70 C 130 95 70 95 70 70 Z" fill="#F5A623"/>
+                            <rect x="100" y="120" width="50" height="60" rx="5" fill="#0D0418" stroke="#7B2FBE" stroke-width="2" transform="rotate(15 100 120)"/>
+                            <line x1="110" y1="140" x2="140" y2="140" stroke="#F5A623" stroke-width="3" transform="rotate(15 100 120)"/>
+                            <line x1="110" y1="155" x2="135" y2="155" stroke="#F5A623" stroke-width="3" transform="rotate(15 100 120)"/>
+                            <path d="M 130 110 C 150 130 140 160 125 150" fill="none" stroke="#E8ECEF" stroke-width="15" stroke-linecap="round"/>
+                            <path d="M 70 110 C 50 130 60 170 65 170" fill="none" stroke="#E8ECEF" stroke-width="15" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="slide-right stagger-3">
+                        <h2 class="section-title">YOU MAY START RECEIVING...</h2>
+                        <div class="glass-card">
+                            <ul>
+                                <li>Check-ins on progress</li>
+                                <li>Questions about timelines</li>
+                                <li>Reminders on stalled missions</li>
+                            </ul>
+                            <hr style="border-color:rgba(255,255,255,0.1);margin:1.5rem 0;">
+                            <p style="font-size:1.1rem;">This isn't pressure.</p>
+                            <p style="color:var(--gold-primary);font-weight:600;">It's support to help you finish what you started.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#sec-14" class="anchor-btn">STAY ON COURSE ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-rp">
+            <div class="section-inner">
+                <span class="section-label label-rocket fade-up stagger-1">ROCKETPOINTS</span>
+
+                <div class="rp-hero fade-up stagger-2">
+                    <span class="rp-bolt">⚡</span>
+                    <h2 class="section-title" style="margin-bottom:0.4rem;">ROCKETPOINTS</h2>
+                    <p class="rp-tagline">The currency of effort at Skyrocket</p>
+                </div>
+
+                <div class="rp-stat-row fade-up stagger-3">
+                    <div class="rp-stat">
+                        <div class="rp-stat-num">Per</div>
+                        <div class="rp-stat-label" style="font-size:0.72rem;">Task</div>
+                        <p style="font-size:0.82rem;margin-top:0.6rem;color:var(--text-secondary);">Every subtask in your Gantt gets its own point value — reflecting actual effort, not just completion.</p>
+                    </div>
+                    <div class="rp-stat">
+                        <div class="rp-stat-num">Lead</div>
+                        <div class="rp-stat-label" style="font-size:0.72rem;">Reviewed</div>
+                        <p style="font-size:0.82rem;margin-top:0.6rem;color:var(--text-secondary);">Your Mission Lead reviews and calibrates the points assigned to each task — keeping it fair and consistent.</p>
+                    </div>
+                    <div class="rp-stat">
+                        <div class="rp-stat-num">↑</div>
+                        <div class="rp-stat-label" style="font-size:0.72rem;">Career Linked</div>
+                        <p style="font-size:0.82rem;margin-top:0.6rem;color:var(--text-secondary);">Points accumulate across missions. They feed into performance reviews, raises, and promotion decisions.</p>
+                    </div>
+                </div>
+
+                <div class="rp-scale fade-up stagger-4">
+                    <div class="rp-scale-title">Task Complexity Scale — How Points Are Weighted</div>
+                    <div class="rp-bar-row">
+                        <div class="rp-bar-label">Research</div>
+                        <div class="rp-bar-track"><div class="rp-bar-fill" style="width:30%"></div></div>
+                        <div class="rp-bar-pts">Low</div>
+                    </div>
+                    <div class="rp-bar-row">
+                        <div class="rp-bar-label">Draft / Write</div>
+                        <div class="rp-bar-track"><div class="rp-bar-fill" style="width:45%"></div></div>
+                        <div class="rp-bar-pts">Medium</div>
+                    </div>
+                    <div class="rp-bar-row">
+                        <div class="rp-bar-label">Build / Design</div>
+                        <div class="rp-bar-track"><div class="rp-bar-fill" style="width:65%"></div></div>
+                        <div class="rp-bar-pts">Medium+</div>
+                    </div>
+                    <div class="rp-bar-row">
+                        <div class="rp-bar-label">Test / Pilot</div>
+                        <div class="rp-bar-track"><div class="rp-bar-fill" style="width:75%"></div></div>
+                        <div class="rp-bar-pts">High</div>
+                    </div>
+                    <div class="rp-bar-row">
+                        <div class="rp-bar-label">Launch / Lead</div>
+                        <div class="rp-bar-track"><div class="rp-bar-fill" style="width:90%"></div></div>
+                        <div class="rp-bar-pts">Highest</div>
+                    </div>
+                </div>
+
+                <div class="rp-pill-row fade-up stagger-5">
+                    <span class="rp-pill rp-pill-gold">Quantifies complexity</span>
+                    <span class="rp-pill rp-pill-gold">Tracks effort across missions</span>
+                    <span class="rp-pill rp-pill-purple">Feeds into performance reviews</span>
+                    <span class="rp-pill rp-pill-purple">Tied to raises &amp; promotions</span>
+                    <span class="rp-pill rp-pill-green">Visible in ClickUp Gantt</span>
+                </div>
+
+                <div class="rp-joby-note fade-up stagger-6">
+                    <strong>Joby</strong> will walk you through the full RocketPoints system — how scores are assigned, what the scale looks like in practice, and what your points mean for your performance record. 🚀
+                </div>
+                <a href="#sec-13" class="anchor-btn">LAUNCH BAY ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-11">
+            <div class="section-inner">
+                <span class="section-label label-system fade-up stagger-1">SYSTEM</span>
+                <h2 class="section-title fade-up stagger-2">EVERY MISSION STARTS HERE</h2>
+                <h3 class="sub-title fade-up stagger-3">The Intake Form</h3>
+                <div class="glass-card fade-up stagger-4" style="max-width:820px;margin:0 auto;text-align:center;">
+                    <p style="font-size:1rem;text-align:center;margin-bottom:1.8rem;line-height:1.7;">This form is your <strong>operational contract</strong> — the document that moves you from raw chaos into a structured plan with clear coordinates. Without it, you're just disrupting. With it, you're building.</p>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+                        <div style="padding:1.1rem;background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.18);border-radius:12px;">
+                            <div style="font-family:'Orbitron',sans-serif;font-size:0.62rem;letter-spacing:2px;color:var(--gold-primary);margin-bottom:0.5rem;">DEFINE THE CHAOS-CHALLENGE</div>
+                            <p style="font-size:0.85rem;margin:0;line-height:1.6;">Explain exactly what is broken and the cost to Skyrocket if nothing is done. Don't just say something is missing.</p>
+                        </div>
+                        <div style="padding:1.1rem;background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.18);border-radius:12px;">
+                            <div style="font-family:'Orbitron',sans-serif;font-size:0.62rem;letter-spacing:2px;color:var(--gold-primary);margin-bottom:0.5rem;">ARCHITECT YOUR TITLE</div>
+                            <p style="font-size:0.85rem;margin:0;line-height:1.6;">Use a name that clearly explains the output. Functional or creative — just make sure it tells leadership what you're delivering.</p>
+                        </div>
+                        <div style="padding:1.1rem;background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.18);border-radius:12px;">
+                            <div style="font-family:'Orbitron',sans-serif;font-size:0.62rem;letter-spacing:2px;color:var(--gold-primary);margin-bottom:0.5rem;">ONE OWNER PER TASK</div>
+                            <p style="font-size:0.85rem;margin:0;line-height:1.6;">Every step must have a single accountable person. Even in group missions — no "shared" responsibility. Every Gantt subtask needs one name.</p>
+                        </div>
+                        <div style="padding:1.1rem;background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.18);border-radius:12px;">
+                            <div style="font-family:'Orbitron',sans-serif;font-size:0.62rem;letter-spacing:2px;color:var(--gold-primary);margin-bottom:0.5rem;">COMMIT TO MEASURABLE SUCCESS</div>
+                            <p style="font-size:0.85rem;margin:0;line-height:1.6;">A number, a rate, a metric reduction PMO can audit. "The team will be more efficient" is not a success metric.</p>
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(123,47,190,0.1);border:1px solid rgba(123,47,190,0.28);border-radius:12px;padding:1.1rem 1.4rem;margin-bottom:1.2rem;">
+                        <div style="font-family:'Orbitron',sans-serif;font-size:0.62rem;letter-spacing:2px;color:#B87FFF;margin-bottom:0.4rem;">WRITE ACTIONABLE STEPS → GANTT</div>
+                        <p style="font-size:0.85rem;margin:0;line-height:1.6;">Start each step with a clear verb — <strong>Audit, Draft, Build, Launch</strong>. These become your Gantt subtasks with owners, dates, and RocketPoints attached.</p>
+                    </div>
+
+                    <p style="text-align:center;color:var(--gold-primary);font-weight:600;font-size:0.95rem;margin:0;">Everything in your form must be reflected in your ClickUp Gantt chart.</p>
+                </div>
+                <a href="#sec-rp" class="anchor-btn">BOOST ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-9">
+            <div class="section-inner">
+                <div class="grid-2" style="align-items: center; margin-bottom: 2rem; text-align: left;">
+                    <div style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <span class="section-label label-inspire fade-up stagger-1">INSPIRE</span>
+                        <h2 class="section-title fade-up stagger-2" style="text-align: left; font-size: clamp(2rem, 3.5vw, 3rem); margin-bottom: 1.5rem;">THE STANDARD</h2>
+                        <div class="glass-card fade-up stagger-3" style="margin: 0; text-align: left; width: 100%;">
+                            <p>Every mission should:</p>
+                            <ul style="margin: 0.8rem 0 0 0; text-align: left; display: inline-block;">
+                                <li>Identify a real gap</li>
+                                <li>Build a clear solution</li>
+                                <li>Improve how people work</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pull-quote fade-up stagger-4" style="margin: 0; padding: 1.5rem 2rem; font-size: clamp(1.6rem, 2.5vw, 2.2rem);">
+                        <span>"Create chaos.<br>Solve problems.<br>Inspire people."</span>
+                    </div>
+                </div>
+                <a href="#sec-11" class="anchor-btn">ALL SYSTEMS GO ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-8">
+            <div class="section-inner">
+                <span class="section-label label-chaos fade-up stagger-1">CHAOS</span>
+                <h2 class="section-title fade-up stagger-2">WHERE MISSIONS COME FROM</h2>
+                <div class="glass-card fade-up stagger-3" style="max-width:700px;margin:0 auto;text-align:center;">
+                    <p style="font-size:1.2rem;">Strong missions begin with a real problem.</p>
+                    <p>Ask:</p>
+                    <ul style="margin:0.8rem auto 1.5rem auto;">
+                        <li>What keeps breaking?</li>
+                        <li>What slows us down?</li>
+                        <li>What are we repeating manually?</li>
+                    </ul>
+                    <h3 style="color:var(--gold-primary);">That's where missions come from.</h3>
+                </div>
+                <a href="#sec-9" class="anchor-btn">LOCK IN COORDINATES ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-6">
+            <div class="section-inner">
+                <span class="section-label label-system fade-up stagger-1">SYSTEM</span>
+                <h2 class="section-title fade-up stagger-2">WHAT ARE MISSIONS?</h2>
+                <div class="glass-card fade-up stagger-3" style="max-width:800px;margin:0 auto;text-align:center;">
+                    <p style="font-size:1rem;text-align:center;margin-bottom:1.8rem;line-height:1.7;">A mission converts a raw idea — a spark of chaos — into a clear execution plan. It's the planning skeleton for building something new or fixing something broken. Unlike a daily task, a mission requires three things:</p>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;margin-bottom:1.8rem;">
+                        <div style="text-align:center;padding:1.1rem 0.8rem;background:rgba(255,138,138,0.06);border:1px solid rgba(255,138,138,0.2);border-radius:12px;">
+                            <div style="font-size:1.3rem;margin-bottom:0.4rem;">🔍</div>
+                            <div style="font-family:'Orbitron',sans-serif;font-size:0.6rem;letter-spacing:2px;color:#FF8A8A;margin-bottom:0.4rem;">OPERATIONAL CLARITY</div>
+                            <p style="font-size:0.82rem;margin:0;line-height:1.5;">Identifying exactly what is missing, broken, or slower than it should be.</p>
+                        </div>
+                        <div style="text-align:center;padding:1.1rem 0.8rem;background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.2);border-radius:12px;">
+                            <div style="font-size:1.3rem;margin-bottom:0.4rem;">🗺️</div>
+                            <div style="font-family:'Orbitron',sans-serif;font-size:0.6rem;letter-spacing:2px;color:var(--gold-primary);margin-bottom:0.4rem;">STRUCTURED STRATEGY</div>
+                            <p style="font-size:0.82rem;margin:0;line-height:1.5;">A core method and actionable steps that move from chaos to a clear solution.</p>
+                        </div>
+                        <div style="text-align:center;padding:1.1rem 0.8rem;background:rgba(184,127,255,0.06);border:1px solid rgba(184,127,255,0.2);border-radius:12px;">
+                            <div style="font-size:1.3rem;margin-bottom:0.4rem;">📊</div>
+                            <div style="font-family:'Orbitron',sans-serif;font-size:0.6rem;letter-spacing:2px;color:#B87FFF;margin-bottom:0.4rem;">MEASURABLE SUCCESS</div>
+                            <p style="font-size:0.82rem;margin:0;line-height:1.5;">Verifiable proof — a number, percentage, or metric — that proves the mission is done.</p>
+                        </div>
+                    </div>
+
+                    <p style="text-align:center;font-size:0.9rem;font-style:italic;color:var(--text-secondary);margin-bottom:1.5rem;">We don't want Voyagers who only execute instructions.<br>We want Voyagers who <strong style="color:#fff;font-style:normal;">own their trajectory.</strong></p>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                        <div style="padding:1rem 1.2rem;background:rgba(45,10,94,0.4);border-radius:12px;border-left:3px solid var(--gold-primary);">
+                            <div style="font-family:'Orbitron',sans-serif;font-size:0.6rem;letter-spacing:2px;color:var(--gold-primary);margin-bottom:0.5rem;">FOR VOYAGERS</div>
+                            <ul style="margin:0;display:block;">
+                                <li style="font-size:0.82rem;padding:0.25rem 0 0.25rem 1.6rem;">Ownership over real work</li>
+                                <li style="font-size:0.82rem;padding:0.25rem 0 0.25rem 1.6rem;">Skill uplift that outlasts the mission</li>
+                                <li style="font-size:0.82rem;padding:0.25rem 0 0.25rem 1.6rem;">Visible contribution tracked by leadership</li>
+                                <li style="font-size:0.82rem;padding:0.25rem 0 0.25rem 1.6rem;">Less daily friction and improvisation</li>
+                            </ul>
+                        </div>
+                        <div style="padding:1rem 1.2rem;background:rgba(45,10,94,0.4);border-radius:12px;border-left:3px solid #B87FFF;">
+                            <div style="font-family:'Orbitron',sans-serif;font-size:0.6rem;letter-spacing:2px;color:#B87FFF;margin-bottom:0.5rem;">FOR SKYROCKET</div>
+                            <ul style="margin:0;display:block;">
+                                <li style="font-size:0.82rem;padding:0.25rem 0 0.25rem 1.6rem;">Gaps closed before they damage clients</li>
+                                <li style="font-size:0.82rem;padding:0.25rem 0 0.25rem 1.6rem;">Systems that scale without relying on memory</li>
+                                <li style="font-size:0.82rem;padding:0.25rem 0 0.25rem 1.6rem;">Culture of innovation, execution, inspiration</li>
+                                <li style="font-size:0.82rem;padding:0.25rem 0 0.25rem 1.6rem;">Full PMO visibility across all departments</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <a href="#sec-8" class="anchor-btn">FUEL UP ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-5">
+            <div class="section-inner">
+                <span class="section-label label-chaos fade-up stagger-1">CHAOS</span>
+                <h2 class="section-title fade-up stagger-2">WHY THIS EXISTS</h2>
+                <div class="glass-card fade-up stagger-3" style="max-width:700px;margin:0 auto;text-align:center;">
+                    <p>We've always had good ideas. But:</p>
+                    <ul style="margin:0.8rem auto 1.5rem auto;">
+                        <li>Some missions stall</li>
+                        <li>Some lose direction</li>
+                        <li>Some never get finished</li>
+                    </ul>
+                    <h3 style="color:var(--gold-primary);">Mission Control exists to close that gap.</h3>
+                </div>
+                <a href="#sec-6" class="anchor-btn">COPY THAT ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-4">
+            <div class="section-inner">
+                <span class="section-label label-system fade-up stagger-1">SYSTEM</span>
+                <div class="grid-60-40">
+                    <div class="slide-left stagger-2">
+                        <h2 class="section-title">WHO IS MISSION CONTROL?</h2>
+                        <div class="glass-card">
+                            <p>Mission Control is handled by the <strong>Project Management Office (PMO)</strong>.</p>
+                            <p style="font-size:0.92rem;line-height:1.6;">The PMO is the internal operating function responsible for keeping Skyrocket's missions, systems, and execution on track — across every department, every team, every week.</p>
+                            <p style="color:var(--gold-primary);font-weight:600;">We're here to keep things moving across the board.</p>
+                        </div>
+                    </div>
+                    <div class="svg-container slide-right stagger-3">
+                        <svg class="illustration-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 20 180 L 180 180 L 150 120 L 50 120 Z" fill="#0D0418" stroke="#7B2FBE" stroke-width="3"/>
+                            <rect x="60" y="130" width="80" height="40" fill="#2D0A5E" rx="5"/>
+                            <circle cx="80" cy="150" r="4" fill="#5AFF7E"/>
+                            <circle cx="100" cy="150" r="4" fill="#FF5A5A"/>
+                            <circle cx="120" cy="150" r="4" fill="#F5A623"/>
+                            <path d="M 60 120 C 60 70 140 70 140 120 Z" fill="#E8ECEF"/>
+                            <circle cx="100" cy="70" r="35" fill="#E8ECEF"/>
+                            <path d="M 75 70 C 75 45 125 45 125 70 C 125 95 75 95 75 70 Z" fill="#F5A623"/>
+                            <path d="M 85 65 C 85 55 115 55 115 65" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                            <path d="M 70 110 L 80 135" stroke="#E8ECEF" stroke-width="12" stroke-linecap="round"/>
+                            <path d="M 130 110 L 120 135" stroke="#E8ECEF" stroke-width="12" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <a href="#sec-5" class="anchor-btn">T-MINUS GO ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-3">
+            <div class="section-inner">
+                <span class="section-label label-solve fade-up stagger-1">SOLVE</span>
+                <h2 class="section-title fade-up stagger-2">WHAT MISSION CONTROL MEANS</h2>
+                <div class="glass-card fade-up stagger-3" style="max-width:700px;margin:0 auto;text-align:center;">
+                    <p style="font-size:1.2rem;margin-bottom:1.5rem;">There is now someone actively:</p>
+                    <ul style="margin:0 auto;">
+                        <li>Tracking your mission progress</li>
+                        <li>Checking if timelines are moving</li>
+                        <li>Following up when things slow down</li>
+                        <li>Helping unblock execution when needed</li>
+                    </ul>
+                </div>
+                <a href="#sec-4" class="anchor-btn">ROGER THAT ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-2">
+            <div class="section-inner">
+                <span class="section-label label-solve fade-up stagger-1">SOLVE</span>
+                <h2 class="section-title fade-up stagger-2">WHAT'S CHANGING</h2>
+                
+                <div class="grid-2 fade-up stagger-3">
+                    <div class="glass-card card-red" style="text-align:left;">
+                        <h3 style="color:#FF5A5A;margin-bottom:1rem;">BEFORE</h3>
+                        <p style="font-size:0.95rem;margin-bottom:1rem;">Before, missions depended on individual follow-through.</p>
+                        <ul style="margin:0;">
+                            <li>You managed everything on your own</li>
+                            <li>Progress varied depending on bandwidth</li>
+                            <li>Some missions moved fast, others slowed down or stalled</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card card-green" style="text-align:left;">
+                        <h3 style="color:#5AFF7E;margin-bottom:1rem;">NOW</h3>
+                        <p style="font-size:0.95rem;margin-bottom:1rem;">Now, there is active support behind every mission.</p>
+                        <ul style="margin:0;">
+                            <li>Progress is regularly checked</li>
+                            <li>Follow-ups happen when things slow down</li>
+                            <li>Clarity is reinforced when direction isn't clear</li>
+                            <li>Missions are visible, not isolated</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-card fade-up stagger-4" style="margin-top:2rem;text-align:center;">
+                    <h3 style="color:var(--gold-primary);margin-bottom:1rem;text-transform:uppercase;">What this means</h3>
+                    <p style="margin-bottom:1rem;">You're still responsible for your mission. That doesn't change.</p>
+                    <p style="margin-bottom:1rem;">What changes is that you're no longer working in isolation. Mission Control is there to:</p>
+                    <ul style="margin:0 auto;display:inline-block;text-align:left;">
+                        <li>Keep things moving</li>
+                        <li>Help you stay on track</li>
+                        <li>Step in when execution slows down</li>
+                    </ul>
+                </div>
+
+                <p class="fade-up stagger-5" style="margin-top:2.5rem;font-size:1.3rem;font-weight:600;color:var(--white);line-height:1.5;">
+                    <span style="color:var(--gold-primary);text-transform:uppercase;font-family:'Orbitron',sans-serif;font-size:1.1rem;letter-spacing:2px;display:block;margin-bottom:0.5rem;">Bottom line</span>
+                    Missions don't just get started anymore.<br>They get followed through.
+                </p>
+
+                <a href="#sec-3" class="anchor-btn fade-up stagger-6">ENTER ORBIT ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+        <section id="sec-1">
+            <div class="section-inner">
+                <span class="section-label label-inspire fade-up stagger-1">INSPIRE</span>
+                <h1 class="fade-up stagger-2">MISSION CONTROL IS LIVE</h1>
+                <h3 class="sub-title fade-up stagger-3">WE HAVE LIFTOFF</h3>
+                <div class="hero-text-block fade-up stagger-4">
+                    <p>The system Skyrocket runs on — activated.</p>
+                    <p class="hero-bold">This isn't an announcement. This is a reset.</p>
+                    <p class="hero-gold">Jana Ng and Marc Ti of Mission Control</p>
+                </div>
+                <a href="#sec-2" class="anchor-btn">IGNITE ENGINES ›</a>
+            </div>
+            <div class="section-divider" aria-hidden="true"><span class="div-line"></span><span class="div-gem">◆</span><span class="div-line"></span></div>
+        </section>
+
+    </main>
+
+    <script>
+        function safeRun(fn, label) {
+            try { fn(); } catch(e) { console.warn('[SAFE] ' + label + ':', e); }
+        }
+
+        // ── CUSTOM CURSOR ────────────────────────────────────────
+        safeRun(() => {
+            if (window.matchMedia("(pointer: fine)").matches) {
+                const cursorCanvas = document.createElement('canvas');
+                cursorCanvas.style.cssText = 'position:fixed;top:0;left:0;pointer-events:none;z-index:99999;';
+                cursorCanvas.width = window.innerWidth;
+                cursorCanvas.height = window.innerHeight;
+                document.body.appendChild(cursorCanvas);
+                const ctx = cursorCanvas.getContext('2d');
+                let mx = 0, my = 0, trail = [];
+
+                document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+                function drawCursor() {
+                    ctx.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
+                    trail.push({ x: mx, y: my, a: 1 });
+                    if (trail.length > 18) trail.shift();
+                    trail.forEach((p, i) => {
+                        const size = (i / trail.length) * 5;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(245, 166, 35, ${p.a * (i / trail.length)})`;
+                        ctx.fill();
+                        p.a *= 0.88;
+                    });
+                    ctx.beginPath(); ctx.arc(mx, my, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = '#F5A623';
+                    ctx.shadowColor = '#F5A623'; ctx.shadowBlur = 10;
+                    ctx.fill(); ctx.shadowBlur = 0;
+                    requestAnimationFrame(drawCursor);
+                }
+                drawCursor();
+                document.body.style.cursor = 'none';
+            }
+        }, 'Custom Cursor');
+
+        // ── MUSIC ────────────────────────────────────────────────
+        var ytIframe = document.getElementById('yt-iframe');
+        var musicOn = false;
+        var musicBtn = document.getElementById('music-btn');
+        function toggleMusic() {
+            if (!ytIframe) return;
+            if (!musicOn) {
+                ytIframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+                ytIframe.contentWindow.postMessage('{"event":"command","func":"setVolume","args":[50]}','*');
+                musicBtn.innerText = '♪ MUSIC: ON';
+                musicBtn.style.background = 'var(--purple-ui)';
+                musicBtn.style.color = 'var(--white)';
+                musicOn = true;
+            } else {
+                ytIframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');
+                musicBtn.innerText = '♪ MUSIC: OFF';
+                musicBtn.style.background = 'rgba(45,10,94,0.8)';
+                musicBtn.style.color = 'var(--gold-primary)';
+                musicOn = false;
+            }
+        }
+        if (musicBtn) {
+            musicBtn.addEventListener('click', toggleMusic);
+            window.addEventListener('load', () => { setTimeout(() => musicBtn.classList.add('visible'), 4000); });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // ── SMOOTH SCROLLING ──────────────────────────────────
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.classList.contains('btn') && !this.classList.contains('anchor-btn')) return; 
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            // ── ANCHOR BUTTON AUTO-SCROLL HOVER ──────────────────
+            document.querySelectorAll('.anchor-btn').forEach(btn => {
+                let hoverTimer;
+                btn.addEventListener('mouseenter', function() {
+                    hoverTimer = setTimeout(() => {
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 600);
+                });
+                btn.addEventListener('mouseleave', function() {
+                    clearTimeout(hoverTimer);
+                });
+            });
+
+            // ── LIFTOFF CTA ANIMATION ────────────────────────────
+            document.querySelectorAll('.btn:not(.anchor-btn)').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    const rail = document.getElementById('rocket-right-rail');
+                    const flame = document.getElementById('main-flame');
+                    if (!rail) { window.open(href, '_blank'); return; }
+
+                    const currentRight = rail.style.right || '3vw';
+                    const currentBottom = rail.style.bottom || '10%';
+                    const currentLeft = rail.style.left || 'auto';
+
+                    if (flame) { flame.style.height = '220px'; flame.style.opacity = '1'; }
+
+                    document.body.style.animation = 'shake 0.4s ease';
+                    setTimeout(() => { document.body.style.animation = 'none'; }, 400);
+
+                    rail.style.transition = 'bottom 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease 1.2s';
+                    rail.style.bottom = '130vh';
+                    rail.style.opacity = '0';
+
+                    setTimeout(() => {
+                        window.open(href, '_blank');
+
+                        rail.style.transition = 'none';
+                        rail.style.opacity = '1';
+                        rail.style.bottom = currentBottom;
+                        if (currentLeft !== 'auto' && currentLeft !== '') {
+                            rail.style.left = currentLeft;
+                            rail.style.right = 'auto';
+                        } else {
+                            rail.style.right = currentRight;
+                            rail.style.left = 'auto';
+                        }
+                        if (flame) { flame.style.height = '200px'; flame.style.opacity = '1'; }
+                    }, 1800);
+                });
+            });
+
+            // ── TYPEWRITER PULL QUOTE ────────────────────────────
+            function typeWriter(element, speed = 32) {
+                const text = element.getAttribute('data-text') || element.textContent;
+                if (!element.getAttribute('data-text')) element.setAttribute('data-text', text);
+                element.textContent = '';
+                element.style.visibility = 'visible';
+                let i = 0;
+                const interval = setInterval(() => {
+                    element.textContent += text[i];
+                    i++;
+                    if (i >= text.length) clearInterval(interval);
+                }, speed);
+            }
+
+            // ── PARALLAX TEXT DEPTH ──────────────────────────────
+            document.querySelectorAll('#sec-1 h1, #sec-9 h2, #sec-20 h2').forEach(h => {
+                window.addEventListener('scroll', () => {
+                    const rect = h.closest('section').getBoundingClientRect();
+                    const offset = rect.top * 0.3;
+                    h.style.transform = `translateY(${offset}px)`;
+                }, { passive: true });
+            });
+
+            // ── COUNTDOWN ────────────────────────────────────────
+            safeRun(() => {
+                const overlay = document.getElementById('countdown-overlay');
+                const countdownText = document.getElementById('countdown-text');
+                const mainContent = document.getElementById('scroll-content');
+                const flame = document.getElementById('main-flame');
+                let count = 3;
+                let ring = document.createElement('div');
+                ring.className = 'ring-ripple';
+                if (countdownText) countdownText.appendChild(ring);
+
+                const createSparks = () => {
+                    for(let i=0; i<20; i++) {
+                        let spark = document.createElement('div');
+                        spark.className = 'spark';
+                        if (Math.random() > 0.5) spark.style.background = '#FFF';
+                        document.body.appendChild(spark);
+                        let angle = (Math.random() * Math.PI) + Math.PI;
+                        let dist = Math.random() * 150 + 50;
+                        spark.animate([
+                            { transform: 'translate(0,0) scale(1)', opacity: 1 },
+                            { transform: `translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px) scale(0)`, opacity: 0 }
+                        ], { duration: 1200, easing: 'cubic-bezier(0.25,1,0.5,1)' });
+                        setTimeout(() => spark.remove(), 1200);
+                    }
+                };
+
+                const timer = setInterval(() => {
+                    count--;
+                    if (count > 0) {
+                        countdownText.innerHTML = count;
+                        let r = document.createElement('div');
+                        r.className = 'ring-ripple';
+                        countdownText.appendChild(r);
+                    } else if (count === 0) {
+                        countdownText.innerHTML = "LIFTOFF";
+                        countdownText.style.color = "#FFF";
+                        countdownText.style.textShadow = "0 0 50px #F5A623";
+                        countdownText.style.opacity = '1';
+                        createSparks();
+                        if(flame) flame.style.opacity = 1;
+                        window.scrollTo(0, document.body.scrollHeight);
+                    } else {
+                        clearInterval(timer);
+                        if (overlay) overlay.style.opacity = 0;
+                        if (mainContent) mainContent.style.opacity = 1;
+                        document.body.classList.remove('locked','shake-active');
+                        setTimeout(() => { if (overlay) overlay.remove(); }, 1000);
+                    }
+                }, 1000);
+            }, 'Countdown');
+
+            // ── GALAXY CANVAS ────────────────────────────────────
+            safeRun(() => {
+                const canvas = document.getElementById('galaxy-canvas');
+                if(!canvas) return;
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const SUN = { x: canvas.width * 0.72, y: canvas.height * 0.38, r: 28 };
+                const PLANETS = [
+                    { name:'Mercury', orbitR:70,  r:8,  color:'#C8C8C8', speed:0.025, angle:0.5,  glowColor:'rgba(200,200,200,0.5)' },
+                    { name:'Venus',   orbitR:110, r:12, color:'#E8A44A', speed:0.015, angle:1.2,  glowColor:'rgba(232,164,74,0.5)' },
+                    { name:'Earth',   orbitR:160, r:14, color:'#2A7FBF', speed:0.010, angle:2.5,  glowColor:'rgba(42,127,191,0.5)' },
+                    { name:'Saturn',  orbitR:230, r:18, color:'#D4A04A', speed:0.006, angle:0.8,  glowColor:'rgba(212,160,74,0.5)', hasRing:true },
+                    { name:'Neptune', orbitR:310, r:16, color:'#7B3F9E', speed:0.003, angle:4.1,  glowColor:'rgba(123,63,158,0.5)' },
+                ];
+                function drawGalaxy() {
+                    ctx.clearRect(0,0,canvas.width,canvas.height);
+                    PLANETS.forEach(p => {
+                        ctx.beginPath(); ctx.arc(SUN.x,SUN.y,p.orbitR,0,Math.PI*2);
+                        ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.lineWidth=1;
+                        ctx.setLineDash([4,8]); ctx.stroke(); ctx.setLineDash([]);
+                    });
+                    const sunGrad = ctx.createRadialGradient(SUN.x,SUN.y,0,SUN.x,SUN.y,SUN.r*3);
+                    sunGrad.addColorStop(0,'rgba(255,255,200,1)'); sunGrad.addColorStop(0.3,'rgba(255,184,48,0.9)');
+                    sunGrad.addColorStop(0.7,'rgba(255,100,0,0.4)'); sunGrad.addColorStop(1,'rgba(255,80,0,0)');
+                    ctx.beginPath(); ctx.arc(SUN.x,SUN.y,SUN.r*3,0,Math.PI*2);
+                    ctx.fillStyle=sunGrad; ctx.fill();
+                    ctx.shadowBlur=60; ctx.shadowColor='rgba(255,184,48,0.5)';
+                    ctx.beginPath(); ctx.arc(SUN.x,SUN.y,SUN.r,0,Math.PI*2);
+                    ctx.fillStyle='#FFB830'; ctx.fill(); ctx.shadowBlur=0;
+                    PLANETS.forEach(p => {
+                        p.angle += p.speed;
+                        const px = SUN.x + Math.cos(p.angle)*p.orbitR;
+                        const py = SUN.y + Math.sin(p.angle)*p.orbitR;
+                        const glow = ctx.createRadialGradient(px,py,0,px,py,p.r*3);
+                        glow.addColorStop(0,p.glowColor); glow.addColorStop(1,'transparent');
+                        ctx.beginPath(); ctx.arc(px,py,p.r*3,0,Math.PI*2);
+                        ctx.fillStyle=glow; ctx.fill();
+                        ctx.beginPath(); ctx.arc(px,py,p.r,0,Math.PI*2);
+                        ctx.fillStyle=p.color; ctx.fill();
+                        if(p.hasRing) {
+                            ctx.beginPath(); ctx.ellipse(px,py,p.r*2.2,p.r*0.6,0.3,0,Math.PI*2);
+                            ctx.strokeStyle='rgba(212,160,74,0.6)'; ctx.lineWidth=3; ctx.stroke();
+                        }
+                    });
+                    requestAnimationFrame(drawGalaxy);
+                }
+                requestAnimationFrame(drawGalaxy);
+                window.addEventListener('resize', () => {
+                    canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+                    SUN.x=canvas.width*0.72; SUN.y=canvas.height*0.38;
+                });
+            }, 'Galaxy Canvas');
+
+            // ── INTERSECTION OBSERVER ────────────────────────────
+            let cardIndexCounter = 0;
+            if('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(e => { 
+                        if(e.isIntersecting) {
+                            e.target.classList.add('visible');
+                            
+                            if(e.target.classList.contains('glass-card') && !e.target.style.getPropertyValue('--card-index')) {
+                                e.target.style.setProperty('--card-index', cardIndexCounter++);
+                            }
+
+                            if(e.target.classList.contains('pull-quote')) {
+                                e.target.querySelectorAll('span').forEach((span, idx) => {
+                                    if(!span.classList.contains('typed')) {
+                                        span.classList.add('typed');
+                                        setTimeout(() => typeWriter(span), idx * 800);
+                                    }
+                                });
+                            }
+                        } 
+                    });
+                }, { threshold: 0.12, rootMargin: "0px 0px -80px 0px" });
+                document.querySelectorAll('section, .glass-card, .pull-quote, .non-neg-card, .rp-stat, .rp-scale, .rp-bar-fill').forEach(el => obs.observe(el));
+            } else {
+                document.querySelectorAll('section, .glass-card, .pull-quote, .non-neg-card').forEach(s => s.classList.add('visible'));
+            }
+
+            // ── 3s SHAKE OBSERVER ───────────────────────────────
+            const secShake = document.getElementById('sec-shake');
+            let hasShaken = false;
+            if ('IntersectionObserver' in window && secShake) {
+                const shakeObs = new IntersectionObserver((entries) => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting && !hasShaken) {
+                            hasShaken = true;
+                            document.body.classList.add('rumble-active');
+                            setTimeout(() => {
+                                document.body.classList.remove('rumble-active');
+                            }, 3000);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                shakeObs.observe(secShake);
+            }
+
+            // Turn off shake early if they reach the moon
+            const sec20 = document.getElementById('sec-20');
+            if ('IntersectionObserver' in window && sec20) {
+                const moonObs = new IntersectionObserver((entries) => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) {
+                            document.body.classList.remove('rumble-active');
+                        }
+                    });
+                }, { threshold: 0.3 });
+                moonObs.observe(sec20);
+            }
+
+            // ── SCROLL PARALLAX & ROCKET LANDING ────────────────
+            let smokeSpawned = false;
+
+            function triggerLandingSmoke(rocket) {
+                if (smokeSpawned) return;
+                smokeSpawned = true;
+
+                const rocketRect = rocket.getBoundingClientRect();
+                const x = rocketRect.left + rocketRect.width / 2;
+                const y = window.innerHeight - rocketRect.bottom;
+
+                for (let i = 0; i < 16; i++) {
+                    const puff = document.createElement('div');
+                    const size = 8 + Math.random() * 16;
+                    puff.style.cssText = `
+                        position: fixed;
+                        width: ${size}px;
+                        height: ${size}px;
+                        background: radial-gradient(circle, rgba(200,200,200,0.6), rgba(200,200,200,0));
+                        border-radius: 50%;
+                        left: ${x + (Math.random() - 0.5) * 80}px;
+                        bottom: ${y}px;
+                        z-index: 60;
+                        pointer-events: none;
+                        animation: smokePuff ${0.8 + Math.random() * 0.6}s ease-out forwards;
+                        animation-delay: ${Math.random() * 0.2}s;
+                    `;
+                    puff.style.setProperty('--randX', (Math.random() - 0.5) * 80);
+                    document.body.appendChild(puff);
+                    setTimeout(() => puff.remove(), 1500);
+                }
+
+                const shockwave = document.createElement('div');
+                shockwave.style.cssText = `
+                    position: fixed;
+                    left: ${x}px;
+                    bottom: ${y}px;
+                    width: 0; height: 0;
+                    border: 2px solid rgba(245,166,35,0.4);
+                    border-radius: 50%;
+                    transform: translate(-50%, 50%);
+                    z-index: 59;
+                    pointer-events: none;
+                    animation: shockRing 0.8s ease-out forwards;
+                `;
+                document.body.appendChild(shockwave);
+                setTimeout(() => shockwave.remove(), 800);
+            }
+
+            const rocketRail = document.getElementById('rocket-right-rail');
+            const dynamicBg  = document.getElementById('dynamic-bg');
+            const gCanvas    = document.getElementById('galaxy-canvas');
+            const rpFloating = document.getElementById('rp-floating-bg');
+            const flame      = document.getElementById('main-flame');
+
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const maxScroll = document.body.scrollHeight - window.innerHeight;
+                
+                // Reversed Progress Logic: 0 is at bottom, 1 is at top.
+                const progress = maxScroll > 0 ? 1 - Math.max(0, Math.min(scrollY / maxScroll, 1)) : 1;
+                
+                if (progress < 0.25)       dynamicBg.style.background = `radial-gradient(ellipse at 25% 15%, #2D0A5E 0%, #1E0A3C 45%, #130626 100%)`;
+                else if (progress < 0.6)   dynamicBg.style.background = `radial-gradient(ellipse at 25% 15%, #2D0A5E 0%, #160830 50%, #120626 100%)`;
+                else                        dynamicBg.style.background = `radial-gradient(ellipse at 25% 15%, #1E0A3C 0%, #120626 60%, #0D0418 100%)`;
+                
+                // Keep Galaxy canvas scrolling matching the physical scroll value
+                if(gCanvas) gCanvas.style.transform = `translateY(${-scrollY*0.08}px)`;
+
+                if (rpFloating) {
+                    if (progress > 0.92) {
+                        rpFloating.style.top = 'auto';
+                        rpFloating.style.bottom = '15vh';
+                        rpFloating.style.left = '22%';
+                    } else {
+                        rpFloating.style.top = '30vh';
+                        rpFloating.style.bottom = 'auto';
+                        rpFloating.style.left = '-5vw';
+                    }
+                }
+                
+                if (window.innerWidth >= 768 && rocketRail) {
+                    if (progress < 0.85) {
+                        // Moving up the right side gradually scaling up to 2.5
+                        rocketRail.style.zIndex = '5';
+                        rocketRail.style.transition = 'none';
+                        rocketRail.style.right = '3vw';
+                        rocketRail.style.left = 'auto';
+                        rocketRail.style.bottom = `${10 + (progress / 0.85) * 30}%`;
+                        rocketRail.style.transform = `translateX(0) scale(${1 + (progress / 0.85) * 1.5}) rotate(0deg)`;
+                        if (flame) { flame.style.height = '150px'; flame.style.opacity = 1; }
+                        rocketRail.classList.remove('landed');
+                        smokeSpawned = false;
+                    } else if (progress >= 0.85 && progress < 0.93) {
+                        // Moving toward the center, getting bigger (up to 3.5), massive flame for the "Shake" section
+                        const p = (progress - 0.85) / 0.08;
+                        rocketRail.style.zIndex = '150';
+                        rocketRail.style.transition = 'none';
+                        rocketRail.style.right = 'auto';
+                        rocketRail.style.left = `${93 - p * 43}%`; // Moves from rightish (93%) to 50%
+                        rocketRail.style.bottom = `${40 + p * 10}%`; // Moves from 40% to 50%
+                        rocketRail.style.transform = `translateX(-50%) scale(${2.5 + p * 1.0}) rotate(0deg)`; // Scale 2.5 -> 3.5
+                        if (flame) { flame.style.height = `${150 + p * 250}px`; flame.style.opacity = 1; }
+                        rocketRail.classList.remove('landed');
+                        smokeSpawned = false;
+                    } else if (progress >= 0.93 && progress < 1.0) {
+                        // Moving to the moon landing spot, scaling to a final 4.8
+                        const p = (progress - 0.93) / 0.07;
+                        rocketRail.style.zIndex = '150';
+                        rocketRail.style.transition = 'none';
+                        rocketRail.style.right = 'auto';
+                        rocketRail.style.left = `${50 - p * 34}%`; // 50% -> 16%
+                        rocketRail.style.bottom = `${50 - p * 30}vh`; // 50vh -> 20vh
+                        rocketRail.style.transform = `translateX(-50%) scale(${3.5 + p * 1.3}) rotate(0deg)`; // Scale 3.5 -> 4.8
+                        if (flame) {
+                            flame.style.height = `${400 * (1 - p)}px`;
+                            flame.style.opacity = 1 - p;
+                        }
+                        if (p > 0.8) triggerLandingSmoke(rocketRail);
+                        rocketRail.classList.remove('landed');
+                        if (p >= 0.99) smokeSpawned = false;
+                    } else if (progress >= 1.0) {
+                        // Landed on the moon
+                        rocketRail.style.zIndex = '150';
+                        rocketRail.style.transition = 'all 0.5s ease';
+                        rocketRail.style.bottom = `20vh`;
+                        rocketRail.style.left = `16%`;
+                        rocketRail.style.transform = `translateX(-50%) scale(4.8) rotate(0deg)`;
+                        if (flame) { flame.style.height = '0px'; flame.style.opacity = 0; }
+                        if (!rocketRail.classList.contains('landed')) {
+                            rocketRail.classList.add('landed');
+                            triggerLandingSmoke(rocketRail);
+                            setTimeout(() => {
+                                if (rocketRail.classList.contains('landed')) {
+                                    rocketRail.style.animation = 'landedSway 10s infinite ease-in-out';
+                                }
+                            }, 1200);
+                        }
+                    }
+                }
+            }, { passive: true });
+
+            // ── ROCKETPOINTS BAR ANIMATION ────────────────────────
+            const barObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if(e.isIntersecting) {
+                        e.target.querySelectorAll('.rp-bar-fill').forEach(bar => {
+                            bar.style.animation = 'none';
+                            bar.offsetHeight;
+                            bar.style.animation = 'fillBar 1.5s ease-out both';
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+            const rpScale = document.querySelector('.rp-scale');
+            if(rpScale) barObserver.observe(rpScale);
+
+            // ── ORBITAL NAVIGATION SYSTEM ──────────────────────────
+            safeRun(() => {
+                const orbitRing    = document.getElementById('orbital-ring');
+                const detailPanel  = document.getElementById('orbital-detail');
+                const detailIcon   = document.getElementById('detail-icon');
+                const detailTitle  = document.getElementById('detail-title');
+                const detailBody   = document.getElementById('detail-body');
+                const closeBtn     = document.getElementById('orbital-close');
+
+                if (!orbitRing || !detailPanel) return;
+
+                const PLANET_DATA = {
+                    'planet-chaos': {
+                        icon: '🔥',
+                        title: 'CREATE CHAOS',
+                        body: "We don't avoid complexity. We enter it. We use it.<br><br>Chaos is the raw material of every mission — the spark of an idea, a broken process, an unmet opportunity. Productive chaos fuels innovation. It's where the best work begins."
+                    },
+                    'planet-solve': {
+                        icon: '🛠',
+                        title: 'SOLVE PROBLEMS',
+                        body: "We don't freeze. We don't panic.<br><br>Pressure reveals discipline, and discipline reveals greatness. Every mission exists to convert chaos into a structured, measurable solution. Clarity, ownership, and verifiable output — that's how we solve."
+                    },
+                    'planet-inspire': {
+                        icon: '🌟',
+                        title: 'INSPIRE PEOPLE',
+                        body: "We don't settle for functional. We build for impact.<br><br>Good work moves businesses forward. Great work moves people. Every mission should leave Skyrocket stronger, smarter, and more capable than before it launched."
+                    }
+                };
+
+                // Pause orbit on hover over the entire system
+                const orbitalSystem = document.getElementById('orbital-nav');
+                if (orbitalSystem) {
+                    orbitalSystem.addEventListener('mouseenter', () => orbitRing.classList.add('paused'));
+                    orbitalSystem.addEventListener('mouseleave', () => {
+                        if (!detailPanel.classList.contains('active')) {
+                            orbitRing.classList.remove('paused');
+                        }
+                    });
+                }
+
+                // Planet click — show detail panel
+                document.querySelectorAll('.orbital-planet').forEach(planet => {
+                    planet.addEventListener('click', () => {
+                        const data = PLANET_DATA[planet.id];
+                        if (!data) return;
+                        detailIcon.textContent  = data.icon;
+                        detailTitle.textContent = data.title;
+                        detailBody.innerHTML    = data.body;
+                        detailPanel.classList.add('active');
+                        orbitRing.classList.add('paused');
+                    });
+                });
+
+                // Close detail panel
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        detailPanel.classList.remove('active');
+                        orbitRing.classList.remove('paused');
+                    });
+                }
+            }, 'Orbital Navigation');
+        });
+    </script>
+</body>
+</html>
